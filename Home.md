@@ -1,0 +1,38 @@
+# Storage Role Wiki Home
+This project's goal is to provide a high-level role for managing storage at the OS level.
+
+Users will be able to create full device stacks with a minimum amount of input with the
+option of specifying additional settings to override various defaults as desired.
+
+Some examples:
+```yaml
+---
+- hosts: all
+  roles:
+    # Create a new volume group spanning two disks, a 100 GiB logical volume, then create
+    # an XFS file system on it and mount it at '/mnt/foo' (including /etc/fstab entry).
+    - role: ../linux-storage-role
+      vars:
+        mount_point: "/mnt/foo"
+        disks: ["sdd", "sde"]
+        size: "100 GiB"
+
+    # Create an ext4 file system on /dev/mapper/mpathe and mount it (persistently) at
+    # /mnt/bar.
+    - role: ../linux-storage-role
+         mount_point: "/mnt/bar"
+         disks: ["mpathe"]
+         device_type: "disk"
+
+```
+
+The first target is support for file systems and mounts on unpartitioned disks and basic,
+linear LVM with disk or partition PVs. Next steps are described briefly in the roadmap
+below.
+
+## Roadmap
+- docs
+- partitioning
+- luks
+- vdo
+- raid
