@@ -1,16 +1,17 @@
 # Storage Role Wiki Home
 This project's goal is to provide a high-level role for managing storage at the OS level.
 
-Users will be able to create full device stacks with a minimum amount of input with the
-option of specifying additional settings to override various defaults as desired.
+Users will be able to create full device stacks with a minimum amount of input, with the
+option of specifying additional settings to override various defaults.
 
 Some examples:
 ```yaml
 ---
 - hosts: all
   roles:
-    # Create a new volume group spanning two disks, a 100 GiB logical volume, then create
-    # an XFS file system on it and mount it at '/mnt/foo' (including /etc/fstab entry).
+    # Create a new volume group spanning two disks with a 100 GiB logical volume, then
+    # create an XFS file system on it and mount it at '/mnt/foo' (including /etc/fstab
+    # entry).
     - role: ../linux-storage-role
       vars:
         mount_point: "/mnt/foo"
@@ -31,6 +32,7 @@ linear LVM with disk or partition PVs. Next steps are described briefly in the r
 below.
 
 ## Roadmap
+- integration tests
 - docs
 - partitioning
 - luks
