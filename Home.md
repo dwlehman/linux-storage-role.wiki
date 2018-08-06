@@ -1,4 +1,3 @@
-# Storage Role Wiki Home
 This project's goal is to provide a high-level role for managing storage at the OS level.
 
 Users will be able to create full device stacks with a minimum amount of input, with the
