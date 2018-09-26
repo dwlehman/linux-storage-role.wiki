@@ -19,8 +19,8 @@ Some examples:
             - name: test1
               mount_point: "/mnt/test1"
               size: "100 GiB"
-    # Create an ext4 file system on /dev/mapper/mpathe and mount it (persistently) at
-    # /mnt/bar.
+      # Create an ext4 file system on /dev/mapper/mpathe and mount it (persistently) at
+      # /mnt/bar.
       volumes:
          - name: bar
            mount_point: "/mnt/bar"
