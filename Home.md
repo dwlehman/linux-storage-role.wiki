@@ -11,18 +11,21 @@ Some examples:
     # Create a new volume group spanning two disks with a 100 GiB logical volume, then
     # create an XFS file system on it and mount it at '/mnt/foo' (including /etc/fstab
     # entry).
-    - role: ../linux-storage-role
-      vars:
-        mount_point: "/mnt/foo"
-        disks: ["sdd", "sde"]
-        size: "100 GiB"
-
+    - name: storage
+      pools:
+        - name: foo
+          disks: ['sdd', 'sde']
+          volumes:
+            - name: test1
+              mount_point: "/mnt/test1"
+              size: "100 GiB"
     # Create an ext4 file system on /dev/mapper/mpathe and mount it (persistently) at
     # /mnt/bar.
-    - role: ../linux-storage-role
-         mount_point: "/mnt/bar"
-         disks: ["mpathe"]
-         device_type: "disk"
+      volumes:
+         - name: bar
+           mount_point: "/mnt/bar"
+           disks: ["mpathe"]
+           device_type: "disk"
 
 ```
 
